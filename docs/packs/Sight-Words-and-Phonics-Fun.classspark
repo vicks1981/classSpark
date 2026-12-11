@@ -1,0 +1,56 @@
+{
+  "packId": "sight-words-phonics-v1",
+  "name": "Sight Words & Phonics Fun",
+  "description": "8 playful first-grade reading, rhyming, and phonics sparks that feel like games.",
+  "version": 1,
+  "activities": [
+    {
+      "title": "Air-Write Sight Words",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Use your finger like a giant magic wand to write 3 class sight words BIG in the air—then tiny on your palm—while spelling each letter out loud!"
+    },
+    {
+      "title": "Syllable Stomp",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Teacher calls out fun words (butterfly, dinosaur, pizza, kindergarten) and the whole class stomps or claps once for every syllable!"
+    },
+    {
+      "title": "Partner Word Builders",
+      "category": "teamwork",
+      "durationMinutes": 4,
+      "instructions": "With a partner, pick a word family like '-at', '-op', or '-ing' and see how many real (and silly!) rhyming words you can invent together."
+    },
+    {
+      "title": "Sound-Hunt Spy",
+      "category": "creative",
+      "durationMinutes": 3,
+      "instructions": "Pick a starting sound like 'ch', 'sh', or 'b'—look around the room and silently point to something that starts with that sound!"
+    },
+    {
+      "title": "Popcorn Spelling",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Crouch down like popcorn kernels! Spell a sight word together—pop up with a little jump on each letter, then shout the whole word at the end!"
+    },
+    {
+      "title": "Silly Alliteration Names",
+      "category": "creative",
+      "durationMinutes": 3,
+      "instructions": "Give yourself a goofy superhero name using your first letter—like 'Bouncing Ben' or 'Super Sunny Maya'—and share it with your table!"
+    },
+    {
+      "title": "Echo Reader Voices",
+      "category": "teamwork",
+      "durationMinutes": 3,
+      "instructions": "Read a short classroom sentence together as an echo—first in a giant bear voice, then a tiny mouse voice, then a proud news-reporter voice!"
+    },
+    {
+      "title": "Vowel Jump",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Teacher says short words (cat, dog, sun, pen, pig). Touch your head for A, shoulders for E, hips for I, knees for O, and toes for U!"
+    }
+  ]
+}

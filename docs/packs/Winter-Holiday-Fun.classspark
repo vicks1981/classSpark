@@ -1,0 +1,68 @@
+{
+  "packId": "winter-holiday-fun-v1",
+  "name": "Winter & Holiday Fun",
+  "description": "10 joyful, inclusive winter & holiday first-grade sparks for busy December days.",
+  "version": 1,
+  "activities": [
+    {
+      "title": "Snowman Freeze",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Swirl and dance in place like gentle snowflakes—when the teacher calls FREEZE, hold your funniest snowman pose for 5 seconds so you don't melt!"
+    },
+    {
+      "title": "Pass the Holiday Cheer",
+      "category": "teamwork",
+      "durationMinutes": 2,
+      "instructions": "Turn to two classmates and share one fun thing you're excited about this winter or one kind wish for them!"
+    },
+    {
+      "title": "Reindeer Prance & Sled Ride",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Prance in place like speedy reindeer, lean left and right like steering a snow sled, and finish with 5 big pretend snowball tosses!"
+    },
+    {
+      "title": "Draw a Silly Gingerbread",
+      "category": "creative",
+      "durationMinutes": 4,
+      "instructions": "Sketch a silly gingerbread friend on paper or your whiteboard—add wacky buttons, winter hats, or superhero boots, and give them a fun name!"
+    },
+    {
+      "title": "Gift-Wrap Teamwork Mime",
+      "category": "teamwork",
+      "durationMinutes": 3,
+      "instructions": "With a partner, silently pretend to wrap a giant mystery gift together: cut the paper, tape the corners, tie a huge bow, and guess what's inside!"
+    },
+    {
+      "title": "Melting Ice Cube Calm",
+      "category": "movement",
+      "durationMinutes": 2,
+      "instructions": "Freeze your whole body stiff like a chilly ice cube for 5 seconds—then slowly melt down into a cozy, relaxed puddle as you breathe out."
+    },
+    {
+      "title": "Snowy Adventure Story",
+      "category": "creative",
+      "durationMinutes": 4,
+      "instructions": "Teacher starts: \"One snowy morning, a friendly penguin tapped on our classroom window...\" Let 5 kids each add one silly sentence to the story!"
+    },
+    {
+      "title": "Hot Cocoa Class Cheer",
+      "category": "teamwork",
+      "durationMinutes": 2,
+      "instructions": "Pick a classmate or helper to celebrate with a 'Hot Cocoa Cheer'—pretend to pour cocoa, drop in 3 marshmallows, stir, and shout \"SO SWEET!\""
+    },
+    {
+      "title": "Invent a Winter Toy",
+      "category": "creative",
+      "durationMinutes": 4,
+      "instructions": "With a partner, invent a brand-new winter toy—like a flying snow-scooter or a giggle-powered sled—name it and explain how kids play with it!"
+    },
+    {
+      "title": "One-of-a-Kind Snowflake Pose",
+      "category": "movement",
+      "durationMinutes": 2,
+      "instructions": "No two snowflakes are the same! Stand up and invent your own balanced star-shaped snowflake pose—hold still for 5 seconds without wobbling."
+    }
+  ]
+}

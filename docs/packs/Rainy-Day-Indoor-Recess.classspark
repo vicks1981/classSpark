@@ -1,0 +1,56 @@
+{
+  "packId": "rainy-day-indoor-recess-v1",
+  "name": "Rainy Day Indoor Recess",
+  "description": "8 energetic, classroom-safe activities for rainy days and indoor recess.",
+  "version": 1,
+  "activities": [
+    {
+      "title": "Silent Ball",
+      "category": "teamwork",
+      "durationMinutes": 5,
+      "instructions": "Gently toss a soft ball or plush toy around the room without making a single sound—see if the whole class can reach 10 catches in a row!"
+    },
+    {
+      "title": "Four Corners Freeze",
+      "category": "movement",
+      "durationMinutes": 5,
+      "instructions": "Label four corners 1 to 4. While the teacher counts to 10 with eyes closed, students tiptoe to a corner—call a number and that corner does 5 silly star jumps!"
+    },
+    {
+      "title": "Floor Is Lava Balance",
+      "category": "movement",
+      "durationMinutes": 3,
+      "instructions": "Pretend the rug is glowing lava! Balance on one foot, then switch feet, then strike your best superhero landing pose without wobbling."
+    },
+    {
+      "title": "Human Rainstorm",
+      "category": "teamwork",
+      "durationMinutes": 3,
+      "instructions": "Pass a sound wave around the circle together: rubbing palms like wind, snapping or tapping fingers like drizzle, patting knees like heavy rain, then fading back to sunshine!"
+    },
+    {
+      "title": "Hallway Bowling Count",
+      "category": "movement",
+      "durationMinutes": 4,
+      "instructions": "Pretend to bowl a giant invisible bowling ball—every time you call 'STRIKE!', the class leaps up and gives a neighbor an air high-five!"
+    },
+    {
+      "title": "Build a Paper Airplane",
+      "category": "creative",
+      "durationMinutes": 5,
+      "instructions": "Fold a quick paper airplane at your desk, decorate the wings with a cool name, and take turns doing a gentle 1-step test glide!"
+    },
+    {
+      "title": "Detective Wink",
+      "category": "teamwork",
+      "durationMinutes": 4,
+      "instructions": "In a circle, one secret leader changes a quiet movement (clapping, tapping knees, waving) while one detective in the middle gets 3 guesses to spot the leader!"
+    },
+    {
+      "title": "Comic Strip in 3 Boxes",
+      "category": "creative",
+      "durationMinutes": 5,
+      "instructions": "Fold a sheet of paper into 3 boxes and draw a tiny 3-panel comic about a dog who accidentally came to first grade!"
+    }
+  ]
+}

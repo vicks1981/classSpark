@@ -1,0 +1,712 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B10000032B00000100000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000042B00000100000001 /* Assets.xcassets */; };
+		B10001012B00000100000001 /* ClassSparkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002012B00000100000001 /* ClassSparkApp.swift */; };
+		B10001022B00000100000001 /* ActivityLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002022B00000100000001 /* ActivityLog.swift */; };
+		B10001032B00000100000001 /* SharedDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002032B00000100000001 /* SharedDatabase.swift */; };
+		B10001042B00000100000001 /* ClassroomActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002042B00000100000001 /* ClassroomActivity.swift */; };
+		B10001052B00000100000001 /* ActivityCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002052B00000100000001 /* ActivityCatalog.swift */; };
+		B10001062B00000100000001 /* DashboardModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002062B00000100000001 /* DashboardModels.swift */; };
+		B10001072B00000100000001 /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002072B00000100000001 /* StreakCalculator.swift */; };
+		B10001082B00000100000001 /* PromptSchedulerLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002082B00000100000001 /* PromptSchedulerLogic.swift */; };
+		B10001092B00000100000001 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002092B00000100000001 /* NotificationManager.swift */; };
+		B100010A2B00000100000001 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100020A2B00000100000001 /* DashboardView.swift */; };
+		B100010B2B00000100000001 /* SparkCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100020B2B00000100000001 /* SparkCardView.swift */; };
+		B100010C2B00000100000001 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100020C2B00000100000001 /* OnboardingView.swift */; };
+		B100010D2B00000100000001 /* ScheduleSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100020D2B00000100000001 /* ScheduleSettingsSheet.swift */; };
+		B100010E2B00000100000001 /* ActivityLibrarySheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100020E2B00000100000001 /* ActivityLibrarySheet.swift */; };
+		B100010F2B00000100000001 /* QuickLogSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100020F2B00000100000001 /* QuickLogSheet.swift */; };
+		B10001102B00000100000001 /* SparkPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002102B00000100000001 /* SparkPack.swift */; };
+		B10001112B00000100000001 /* SparkPackImportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002112B00000100000001 /* SparkPackImportSheet.swift */; };
+		B10001122B00000100000001 /* ClassSparkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10002142B00000100000001 /* ClassSparkTests.swift */; };
+		B10006012B00000100000001 /* ClassSparkWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10006112B00000100000001 /* ClassSparkWidget.swift */; };
+		B10006022B00000100000001 /* ClassSparkWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B10006142B00000100000001 /* ClassSparkWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B10005012B00000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B100000E2B00000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B100000A2B00000100000001;
+			remoteInfo = ClassSpark;
+		};
+		B10006212B00000100000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B100000E2B00000100000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B10006002B00000100000001;
+			remoteInfo = ClassSparkWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B10006232B00000100000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B10006022B00000100000001 /* ClassSparkWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		B10000042B00000100000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B10000052B00000100000001 /* ClassSpark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClassSpark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10002012B00000100000001 /* ClassSparkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassSparkApp.swift; sourceTree = "<group>"; };
+		B10002022B00000100000001 /* ActivityLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityLog.swift; sourceTree = "<group>"; };
+		B10002032B00000100000001 /* SharedDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedDatabase.swift; sourceTree = "<group>"; };
+		B10002042B00000100000001 /* ClassroomActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassroomActivity.swift; sourceTree = "<group>"; };
+		B10002052B00000100000001 /* ActivityCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityCatalog.swift; sourceTree = "<group>"; };
+		B10002062B00000100000001 /* DashboardModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardModels.swift; sourceTree = "<group>"; };
+		B10002072B00000100000001 /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
+		B10002082B00000100000001 /* PromptSchedulerLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSchedulerLogic.swift; sourceTree = "<group>"; };
+		B10002092B00000100000001 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		B100020A2B00000100000001 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		B100020B2B00000100000001 /* SparkCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkCardView.swift; sourceTree = "<group>"; };
+		B100020C2B00000100000001 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		B100020D2B00000100000001 /* ScheduleSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleSettingsSheet.swift; sourceTree = "<group>"; };
+		B100020E2B00000100000001 /* ActivityLibrarySheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityLibrarySheet.swift; sourceTree = "<group>"; };
+		B100020F2B00000100000001 /* QuickLogSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickLogSheet.swift; sourceTree = "<group>"; };
+		B10002102B00000100000001 /* SparkPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkPack.swift; sourceTree = "<group>"; };
+		B10002112B00000100000001 /* SparkPackImportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkPackImportSheet.swift; sourceTree = "<group>"; };
+		B10002132B00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10002122B00000100000001 /* ClassSpark.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClassSpark.entitlements; sourceTree = "<group>"; };
+		B10002142B00000100000001 /* ClassSparkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassSparkTests.swift; sourceTree = "<group>"; };
+		B10002152B00000100000001 /* ClassSparkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClassSparkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10006112B00000100000001 /* ClassSparkWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassSparkWidget.swift; sourceTree = "<group>"; };
+		B10006122B00000100000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10006132B00000100000001 /* ClassSparkWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClassSparkWidget.entitlements; sourceTree = "<group>"; };
+		B10006142B00000100000001 /* ClassSparkWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClassSparkWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B10000062B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10005032B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10006042B00000100000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B10000072B00000100000001 = {
+			isa = PBXGroup;
+			children = (
+				B10000082B00000100000001 /* ClassSpark */,
+				B10006102B00000100000001 /* ClassSparkWidget */,
+				B10003062B00000100000001 /* ClassSparkTests */,
+				B10000092B00000100000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B10000082B00000100000001 /* ClassSpark */ = {
+			isa = PBXGroup;
+			children = (
+				B10003012B00000100000001 /* App */,
+				B10003022B00000100000001 /* Models */,
+				B10003032B00000100000001 /* Services */,
+				B10003042B00000100000001 /* Views */,
+				B10002132B00000100000001 /* Info.plist */,
+				B10002122B00000100000001 /* ClassSpark.entitlements */,
+				B10000042B00000100000001 /* Assets.xcassets */,
+			);
+			path = ClassSpark;
+			sourceTree = "<group>";
+		};
+		B10003012B00000100000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B10002012B00000100000001 /* ClassSparkApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B10003022B00000100000001 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B10002022B00000100000001 /* ActivityLog.swift */,
+				B10002032B00000100000001 /* SharedDatabase.swift */,
+				B10002042B00000100000001 /* ClassroomActivity.swift */,
+				B10002052B00000100000001 /* ActivityCatalog.swift */,
+				B10002062B00000100000001 /* DashboardModels.swift */,
+				B10002102B00000100000001 /* SparkPack.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B10003032B00000100000001 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B10002072B00000100000001 /* StreakCalculator.swift */,
+				B10002082B00000100000001 /* PromptSchedulerLogic.swift */,
+				B10002092B00000100000001 /* NotificationManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B10003042B00000100000001 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B100020A2B00000100000001 /* DashboardView.swift */,
+				B100020B2B00000100000001 /* SparkCardView.swift */,
+				B100020C2B00000100000001 /* OnboardingView.swift */,
+				B100020D2B00000100000001 /* ScheduleSettingsSheet.swift */,
+				B100020E2B00000100000001 /* ActivityLibrarySheet.swift */,
+				B100020F2B00000100000001 /* QuickLogSheet.swift */,
+				B10002112B00000100000001 /* SparkPackImportSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B10006102B00000100000001 /* ClassSparkWidget */ = {
+			isa = PBXGroup;
+			children = (
+				B10006112B00000100000001 /* ClassSparkWidget.swift */,
+				B10006122B00000100000001 /* Info.plist */,
+				B10006132B00000100000001 /* ClassSparkWidget.entitlements */,
+			);
+			path = ClassSparkWidget;
+			sourceTree = "<group>";
+		};
+		B10003062B00000100000001 /* ClassSparkTests */ = {
+			isa = PBXGroup;
+			children = (
+				B10002142B00000100000001 /* ClassSparkTests.swift */,
+			);
+			path = ClassSparkTests;
+			sourceTree = "<group>";
+		};
+		B10000092B00000100000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10000052B00000100000001 /* ClassSpark.app */,
+				B10006142B00000100000001 /* ClassSparkWidgetExtension.appex */,
+				B10002152B00000100000001 /* ClassSparkTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B100000A2B00000100000001 /* ClassSpark */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B100000B2B00000100000001 /* Build configuration list for PBXNativeTarget "ClassSpark" */;
+			buildPhases = (
+				B100000C2B00000100000001 /* Sources */,
+				B10000062B00000100000001 /* Frameworks */,
+				B100000D2B00000100000001 /* Resources */,
+				B10006232B00000100000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10006222B00000100000001 /* PBXTargetDependency */,
+			);
+			name = ClassSpark;
+			productName = ClassSpark;
+			productReference = B10000052B00000100000001 /* ClassSpark.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B10006002B00000100000001 /* ClassSparkWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10006062B00000100000001 /* Build configuration list for PBXNativeTarget "ClassSparkWidgetExtension" */;
+			buildPhases = (
+				B10006032B00000100000001 /* Sources */,
+				B10006042B00000100000001 /* Frameworks */,
+				B10006052B00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClassSparkWidgetExtension;
+			productName = ClassSparkWidgetExtension;
+			productReference = B10006142B00000100000001 /* ClassSparkWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		B10005002B00000100000001 /* ClassSparkTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10005052B00000100000001 /* Build configuration list for PBXNativeTarget "ClassSparkTests" */;
+			buildPhases = (
+				B10005022B00000100000001 /* Sources */,
+				B10005032B00000100000001 /* Frameworks */,
+				B10005042B00000100000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B10005082B00000100000001 /* PBXTargetDependency */,
+			);
+			name = ClassSparkTests;
+			productName = ClassSparkTests;
+			productReference = B10002152B00000100000001 /* ClassSparkTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B100000E2B00000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					B100000A2B00000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					B10006002B00000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					B10005002B00000100000001 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = B100000A2B00000100000001;
+					};
+				};
+			};
+			buildConfigurationList = B100000F2B00000100000001 /* Build configuration list for PBXProject "ClassSpark" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B10000072B00000100000001;
+			productRefGroup = B10000092B00000100000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B100000A2B00000100000001 /* ClassSpark */,
+				B10006002B00000100000001 /* ClassSparkWidgetExtension */,
+				B10005002B00000100000001 /* ClassSparkTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B100000D2B00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000032B00000100000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10006052B00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10005042B00000100000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		B100000C2B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10001012B00000100000001 /* ClassSparkApp.swift in Sources */,
+				B10001022B00000100000001 /* ActivityLog.swift in Sources */,
+				B10001032B00000100000001 /* SharedDatabase.swift in Sources */,
+				B10001042B00000100000001 /* ClassroomActivity.swift in Sources */,
+				B10001052B00000100000001 /* ActivityCatalog.swift in Sources */,
+				B10001062B00000100000001 /* DashboardModels.swift in Sources */,
+				B10001072B00000100000001 /* StreakCalculator.swift in Sources */,
+				B10001082B00000100000001 /* PromptSchedulerLogic.swift in Sources */,
+				B10001092B00000100000001 /* NotificationManager.swift in Sources */,
+				B100010A2B00000100000001 /* DashboardView.swift in Sources */,
+				B100010B2B00000100000001 /* SparkCardView.swift in Sources */,
+				B100010C2B00000100000001 /* OnboardingView.swift in Sources */,
+				B100010D2B00000100000001 /* ScheduleSettingsSheet.swift in Sources */,
+				B100010E2B00000100000001 /* ActivityLibrarySheet.swift in Sources */,
+				B100010F2B00000100000001 /* QuickLogSheet.swift in Sources */,
+				B10001102B00000100000001 /* SparkPack.swift in Sources */,
+				B10001112B00000100000001 /* SparkPackImportSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10006032B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10006012B00000100000001 /* ClassSparkWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10005022B00000100000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10001122B00000100000001 /* ClassSparkTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B10005082B00000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B100000A2B00000100000001 /* ClassSpark */;
+			targetProxy = B10005012B00000100000001 /* PBXContainerItemProxy */;
+		};
+		B10006222B00000100000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B10006002B00000100000001 /* ClassSparkWidgetExtension */;
+			targetProxy = B10006212B00000100000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		B10000102B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 546U5DQ9H6;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B10000112B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 546U5DQ9H6;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B10000122B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = ClassSpark/ClassSpark.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClassSpark/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.classspark.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10000132B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = ClassSpark/ClassSpark.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClassSpark/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.classspark.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B10006072B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ClassSparkWidget/ClassSparkWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClassSparkWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ClassSpark;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.classspark.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B10006082B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ClassSparkWidget/ClassSparkWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ClassSparkWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ClassSpark;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.classspark.app.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B10005062B00000100000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.classspark.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClassSpark.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ClassSpark";
+			};
+			name = Debug;
+		};
+		B10005072B00000100000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.classspark.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClassSpark.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ClassSpark";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B100000B2B00000100000001 /* Build configuration list for PBXNativeTarget "ClassSpark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000122B00000100000001 /* Debug */,
+				B10000132B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B100000F2B00000100000001 /* Build configuration list for PBXProject "ClassSpark" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000102B00000100000001 /* Debug */,
+				B10000112B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10006062B00000100000001 /* Build configuration list for PBXNativeTarget "ClassSparkWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10006072B00000100000001 /* Debug */,
+				B10006082B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10005052B00000100000001 /* Build configuration list for PBXNativeTarget "ClassSparkTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10005062B00000100000001 /* Debug */,
+				B10005072B00000100000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B100000E2B00000100000001 /* Project object */;
+}

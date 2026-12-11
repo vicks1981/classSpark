@@ -1,0 +1,56 @@
+{
+  "packId": "calm-down-reset-v1",
+  "name": "Calm-Down & Reset",
+  "description": "8 gentle, grounding sparks for transitioning after recess, lunch, or busy afternoons.",
+  "version": 1,
+  "activities": [
+    {
+      "title": "Five-Finger Breathing",
+      "category": "movement",
+      "durationMinutes": 2,
+      "instructions": "Hold up one hand like a star. Slowly trace up each finger while breathing in, and trace down the other side while breathing out."
+    },
+    {
+      "title": "Turtle Shell Stretch",
+      "category": "movement",
+      "durationMinutes": 2,
+      "instructions": "Pull your shoulders all the way up to your ears like a turtle hiding in its shell for 3 seconds—then melt them all the way down!"
+    },
+    {
+      "title": "Secret Gratitude Whisper",
+      "category": "teamwork",
+      "durationMinutes": 2,
+      "instructions": "In your quietest library whisper, tell a neighbor one small thing that made you smile today."
+    },
+    {
+      "title": "Listening Detective",
+      "category": "creative",
+      "durationMinutes": 2,
+      "instructions": "Close your eyes or look at your desk for 30 silent seconds and count 3 quiet sounds you hear (a clock, footsteps, birds, or the fan)—then share!"
+    },
+    {
+      "title": "Hot Cocoa Breath",
+      "category": "movement",
+      "durationMinutes": 2,
+      "instructions": "Cup your hands like a warm mug of hot cocoa. Breathe in deeply to smell the chocolate, then blow gently across the top to cool it down!"
+    },
+    {
+      "title": "Quiet Cloud Doodle",
+      "category": "creative",
+      "durationMinutes": 4,
+      "instructions": "Draw one big fluffy cloud and write or sketch one peaceful place—like a cozy reading fort, a beach, or a treehouse—inside it."
+    },
+    {
+      "title": "Slow-Motion High-Five",
+      "category": "teamwork",
+      "durationMinutes": 2,
+      "instructions": "Stand with a partner and give the slowest, quietest high-five in history—take 5 full seconds for your hands to meet without making a sound!"
+    },
+    {
+      "title": "Color Calm Scan",
+      "category": "creative",
+      "durationMinutes": 2,
+      "instructions": "Without leaving your seat, quietly spot 3 blue things, 2 green things, and 1 yellow thing in the classroom to help your brain settle in."
+    }
+  ]
+}
