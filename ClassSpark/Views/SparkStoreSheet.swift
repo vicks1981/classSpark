@@ -304,9 +304,10 @@ struct SparkStoreSheet: View {
                 }
             }
 
-            DisclosureGroup("Preview 3 Sparks") {
+            let shownSparks = isUnlocked ? pack.activities : Array(pack.activities.prefix(3))
+            DisclosureGroup(isUnlocked ? "View All \(pack.activities.count) Sparks" : "Preview 3 Sparks") {
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(pack.activities.prefix(3)) { sample in
+                    ForEach(shownSparks) { sample in
                         VStack(alignment: .leading, spacing: 2) {
                             HStack {
                                 Image(systemName: sample.category.iconName)

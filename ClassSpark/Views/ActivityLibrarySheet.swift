@@ -94,54 +94,77 @@ struct ActivityLibrarySheet: View {
                     Text("Get themed packs from the Store, or tap any custom .classspark file received via AirDrop or Messages to import it.")
                 }
 
-                // Unlocked StoreKit Packs (Toggle on/off per pack; export intentionally locked for paid packs)
+                // Unlocked StoreKit Packs (Tap to view all sparks, toggle on/off per pack; export locked)
                 if !store.unlockedStorePacks.isEmpty {
                     Section {
                         ForEach(store.unlockedStorePacks) { pack in
-                            Toggle(isOn: Binding(
-                                get: { notifier.isPackEnabled(pack.packId) },
-                                set: { _ in notifier.togglePack(pack.packId) }
-                            )) {
-                                HStack(spacing: 10) {
-                                    Image(systemName: pack.iconName)
-                                        .foregroundStyle(pack.accentColor)
-                                        .frame(width: 22)
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(pack.name)
-                                            .font(.subheadline.weight(.semibold))
-                                        Text("\(pack.activities.count) sparks · \(pack.isSeasonal ? "All Elementary" : pack.primaryAgeBand.shortName)")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
+                            HStack(spacing: 10) {
+                                NavigationLink {
+                                    PackDetailView(
+                                        packId: pack.packId,
+                                        title: pack.name,
+                                        subtitle: pack.subtitle,
+                                        iconName: pack.iconName,
+                                        accentColor: pack.accentColor,
+                                        activities: pack.activities,
+                                        onCallOutNow: { dismiss() }
+                                    )
+                                } label: {
+                                    HStack(spacing: 10) {
+                                        Image(systemName: pack.iconName)
+                                            .foregroundStyle(pack.accentColor)
+                                            .frame(width: 22)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(pack.name)
+                                                .font(.subheadline.weight(.semibold))
+                                                .foregroundStyle(.primary)
+                                            Text("\(pack.activities.count) sparks · \(pack.isSeasonal ? "All Elementary" : pack.primaryAgeBand.shortName)")
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
                                     }
                                 }
+
+                                Toggle("", isOn: Binding(
+                                    get: { notifier.isPackEnabled(pack.packId) },
+                                    set: { _ in notifier.togglePack(pack.packId) }
+                                ))
+                                .labelsHidden()
+                                .tint(pack.accentColor)
                             }
-                            .tint(pack.accentColor)
                         }
                     } header: {
                         Text("Unlocked Store Packs (\(store.unlockedStorePacks.count))")
                     } footer: {
-                        Text("Toggle any Store pack on or off anytime—great for seasonal or rainy-day themes.")
+                        Text("Tap a pack to view all its sparks or call one out right away. Flip the switch to include or pause the pack in hourly prompts.")
                     }
                 }
 
-                // Imported Custom Spark Packs (Pack-level toggle, share, swipe-to-delete)
+                // Imported Custom Spark Packs (Tap to view sparks, pack-level toggle, share, swipe-to-delete)
                 if !notifier.installedPacks.isEmpty {
                     Section {
                         ForEach(notifier.installedPacks) { pack in
                             HStack(spacing: 10) {
-                                Toggle(isOn: Binding(
-                                    get: { notifier.isPackEnabled(pack.packId) },
-                                    set: { _ in notifier.togglePack(pack.packId) }
-                                )) {
+                                NavigationLink {
+                                    PackDetailView(
+                                        packId: pack.packId,
+                                        title: pack.name,
+                                        subtitle: "Imported custom pack",
+                                        iconName: "shippingbox.fill",
+                                        accentColor: .teal,
+                                        activities: pack.activities,
+                                        onCallOutNow: { dismiss() }
+                                    )
+                                } label: {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(pack.name)
                                             .font(.subheadline.weight(.semibold))
+                                            .foregroundStyle(.primary)
                                         Text("\(pack.activities.count) \(pack.activities.count == 1 ? "spark" : "sparks")")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
                                     }
                                 }
-                                .tint(.teal)
 
                                 let shareable = pack.activities.filter { !$0.isPurchasedStoreActivity }
                                 if let packURL = notifier.exportPackFileURL(name: pack.name, activities: shareable) {
@@ -156,6 +179,13 @@ struct ActivityLibrarySheet: View {
                                     .buttonStyle(.plain)
                                     .accessibilityLabel("Share \(pack.name)")
                                 }
+
+                                Toggle("", isOn: Binding(
+                                    get: { notifier.isPackEnabled(pack.packId) },
+                                    set: { _ in notifier.togglePack(pack.packId) }
+                                ))
+                                .labelsHidden()
+                                .tint(.teal)
                             }
                             .padding(.vertical, 2)
                         }
@@ -167,7 +197,7 @@ struct ActivityLibrarySheet: View {
                     } header: {
                         Text("Imported Custom Packs (\(notifier.installedPacks.count))")
                     } footer: {
-                        Text("Toggle a pack on or off anytime, share with fellow teachers, or swipe left to remove it.")
+                        Text("Tap a pack to view all sparks, flip the switch to toggle it on/off, share with fellow teachers, or swipe left to remove it.")
                     }
                 }
 
@@ -359,5 +389,115 @@ struct ActivityLibrarySheet: View {
         .buttonStyle(.plain)
         .disabled(isLastActive)
         .opacity(isLastActive ? 0.6 : 1.0)
+    }
+}
+
+private struct PackDetailView: View {
+    let packId: String
+    let title: String
+    let subtitle: String
+    let iconName: String
+    let accentColor: Color
+    let activities: [ClassroomActivity]
+    let onCallOutNow: () -> Void
+
+    @EnvironmentObject private var notifier: NotificationManager
+
+    var body: some View {
+        List {
+            Section {
+                HStack(spacing: 12) {
+                    Image(systemName: iconName)
+                        .font(.title2)
+                        .foregroundStyle(accentColor)
+                        .frame(width: 42, height: 42)
+                        .background(accentColor.opacity(0.14))
+                        .clipShape(RoundedRectangle(cornerRadius: 11))
+
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(title)
+                            .font(.headline)
+                        Text(subtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.vertical, 4)
+
+                Toggle("Include Pack in Hourly Prompts", isOn: Binding(
+                    get: { notifier.isPackEnabled(packId) },
+                    set: { _ in notifier.togglePack(packId) }
+                ))
+                .tint(accentColor)
+            }
+
+            Section("Sparks in This Pack (\(activities.count))") {
+                ForEach(activities) { item in
+                    let isEnabled = notifier.isActivityEnabled(item)
+                    let isLastActive = isEnabled && notifier.activeActivities.count == 1
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(alignment: .top, spacing: 10) {
+                            Button {
+                                notifier.toggleActivity(item)
+                            } label: {
+                                Image(systemName: isEnabled ? "checkmark.circle.fill" : "circle")
+                                    .font(.title3)
+                                    .foregroundStyle(isEnabled ? item.category.color : .secondary)
+                                    .padding(.top, 1)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(isLastActive)
+                            .opacity(isLastActive ? 0.5 : 1.0)
+
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack {
+                                    Text(item.title)
+                                        .font(.subheadline.weight(.semibold))
+                                    Spacer()
+                                    Label(item.durationLabel, systemImage: "timer")
+                                        .font(.caption2.bold())
+                                        .foregroundStyle(item.category.color)
+                                        .padding(.horizontal, 7)
+                                        .padding(.vertical, 3)
+                                        .background(item.category.color.opacity(0.14))
+                                        .clipShape(Capsule())
+                                }
+
+                                Text(item.instructions)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+
+                        HStack {
+                            Label(item.category.shortName, systemImage: item.category.iconName)
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(item.category.color)
+
+                            Spacer()
+
+                            Button {
+                                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                notifier.currentSpark = item
+                                onCallOutNow()
+                            } label: {
+                                Label("Call Out Now", systemImage: "sparkles")
+                                    .font(.caption.bold())
+                                    .padding(.horizontal, 10)
+                                    .padding(.vertical, 5)
+                                    .background(accentColor.opacity(0.14))
+                                    .foregroundStyle(accentColor)
+                                    .clipShape(Capsule())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+        }
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
