@@ -50,6 +50,8 @@ struct ClassroomActivity: Codable, Equatable, Identifiable, Hashable {
     var isCustom: Bool
     var packId: String?
     var packName: String?
+    var ageBands: [AgeBand]?
+    var storeProductID: String?
 
     init(
         id: String = UUID().uuidString,
@@ -59,7 +61,9 @@ struct ClassroomActivity: Codable, Equatable, Identifiable, Hashable {
         instructions: String,
         isCustom: Bool = false,
         packId: String? = nil,
-        packName: String? = nil
+        packName: String? = nil,
+        ageBands: [AgeBand]? = nil,
+        storeProductID: String? = nil
     ) {
         self.id = id
         self.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -69,9 +73,32 @@ struct ClassroomActivity: Codable, Equatable, Identifiable, Hashable {
         self.isCustom = isCustom
         self.packId = packId
         self.packName = packName
+        self.ageBands = ageBands
+        self.storeProductID = storeProductID
     }
 
     var durationLabel: String {
         "\(durationMinutes) min"
+    }
+
+    /// Defaults to Grades 1–2 for legacy v1.0 saved items that did not store `ageBands`.
+    var effectiveAgeBands: [AgeBand] {
+        guard let ageBands, !ageBands.isEmpty else {
+            return [.earlyElementary]
+        }
+        return ageBands
+    }
+
+    var isPurchasedStoreActivity: Bool {
+        storeProductID != nil
+    }
+
+    func matches(ageBands selected: Set<AgeBand>) -> Bool {
+        guard !selected.isEmpty else { return true }
+        // User-created & AirDrop-imported custom sparks without explicit band filters are always shown.
+        if isCustom && storeProductID == nil && (ageBands == nil || ageBands?.isEmpty == true) {
+            return true
+        }
+        return effectiveAgeBands.contains(where: { selected.contains($0) })
     }
 }

@@ -1,0 +1,260 @@
+{
+  "identifier" : "C1A559A2-E1E4-4789-A012-3456789ABCDE",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "CS_BUNDLE_PREK",
+      "localizations" : [
+        {
+          "description" : "Unlocks all 4 Pre-K & Kindergarten Spark Packs (36 sparks).",
+          "displayName" : "Complete Pre-K & K Bundle",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.bundle.prek",
+      "referenceName" : "Complete Pre-K & K Bundle",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "CS_BUNDLE_G12",
+      "localizations" : [
+        {
+          "description" : "Unlocks all 4 Grades 1-2 Spark Packs (36 sparks).",
+          "displayName" : "Complete Grades 1-2 Bundle",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.bundle.grades12",
+      "referenceName" : "Complete Grades 1-2 Bundle",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "CS_BUNDLE_G35",
+      "localizations" : [
+        {
+          "description" : "Unlocks all 4 Grades 3-5 Spark Packs (36 sparks).",
+          "displayName" : "Complete Grades 3-5 Bundle",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.bundle.grades35",
+      "referenceName" : "Complete Grades 3-5 Bundle",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_PREK_INDOOR",
+      "localizations" : [
+        {
+          "description" : "8 joyful indoor recess movement and giggle games for Pre-K & K.",
+          "displayName" : "Wiggle & Giggle Indoor Play",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.prek.indoor",
+      "referenceName" : "Pre-K Indoor Play",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_PREK_CALM",
+      "localizations" : [
+        {
+          "description" : "8 gentle reset and soothing transition sparks for Pre-K & K.",
+          "displayName" : "Cozy Calm & Little Breaths",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.prek.calm",
+      "referenceName" : "Pre-K Cozy Calm",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "CS_PREK_LETTERS",
+      "localizations" : [
+        {
+          "description" : "10 zero-prep letter, rhyme, and phonics play sparks for Pre-K & K.",
+          "displayName" : "ABC, Rhymes & Sound Play",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.prek.letters",
+      "referenceName" : "Pre-K ABC & Rhymes",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "CS_PREK_NUMBERS",
+      "localizations" : [
+        {
+          "description" : "10 playful early-math counting and shape sparks for Pre-K & K.",
+          "displayName" : "Count, Sort & Shape Games",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.prek.numbers",
+      "referenceName" : "Pre-K Count & Shapes",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G12_INDOOR",
+      "localizations" : [
+        {
+          "description" : "8 classroom-safe indoor recess favorites for Grades 1-2.",
+          "displayName" : "Rainy Day Indoor Recess",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g12.indoor",
+      "referenceName" : "Grades 1-2 Indoor Recess",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G12_CALM",
+      "localizations" : [
+        {
+          "description" : "8 gentle afternoon mindfulness and transition sparks for Grades 1-2.",
+          "displayName" : "Calm-Down & Reset",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g12.calm",
+      "referenceName" : "Grades 1-2 Calm-Down",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G12_PHONICS",
+      "localizations" : [
+        {
+          "description" : "10 playful reading, rhyming, and phonics game sparks for Grades 1-2.",
+          "displayName" : "Sight Words & Phonics Fun",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g12.phonics",
+      "referenceName" : "Grades 1-2 Phonics Fun",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G12_MATH",
+      "localizations" : [
+        {
+          "description" : "10 active mental-math and counting teamwork sparks for Grades 1-2.",
+          "displayName" : "Math Facts & Number Talks",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g12.math",
+      "referenceName" : "Grades 1-2 Math Facts",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G35_INDOOR",
+      "localizations" : [
+        {
+          "description" : "8 clever, zero-prep indoor recess games for Grades 3-5.",
+          "displayName" : "Indoor Recess Strategy Games",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g35.indoor",
+      "referenceName" : "Grades 3-5 Indoor Strategy",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G35_MINDFUL",
+      "localizations" : [
+        {
+          "description" : "8 low-cringe focus, stretch, and calm-down resets for Grades 3-5.",
+          "displayName" : "Focus Reset & Chill Breaks",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g35.mindful",
+      "referenceName" : "Grades 3-5 Focus Reset",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G35_STEM",
+      "localizations" : [
+        {
+          "description" : "10 brain-teasing math, science, and engineering sparks for Grades 3-5.",
+          "displayName" : "Quick STEM & Logic Sprints",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g35.stem",
+      "referenceName" : "Grades 3-5 STEM Sprints",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "1.99",
+      "familyShareable" : true,
+      "internalID" : "CS_G35_WRITING",
+      "localizations" : [
+        {
+          "description" : "10 quick creative writing, vocabulary, and improv sparks for Grades 3-5.",
+          "displayName" : "Story Sparks & Wordplay",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.g35.writing",
+      "referenceName" : "Grades 3-5 Story Sparks",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : true,
+      "internalID" : "CS_SEASONAL_WINTER",
+      "localizations" : [
+        {
+          "description" : "10 joyful, inclusive December & winter sparks for all Elementary grades.",
+          "displayName" : "Winter & Holiday Fun",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.classspark.pack.seasonal.winter",
+      "referenceName" : "Winter & Holiday Fun",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -4,6 +4,7 @@ import UIKit
 
 struct ActivityLibrarySheet: View {
     @EnvironmentObject private var notifier: NotificationManager
+    @EnvironmentObject private var store: PackStoreManager
     @Environment(\.dismiss) private var dismiss
 
     @State private var title = ""
@@ -13,12 +14,13 @@ struct ActivityLibrarySheet: View {
     @State private var filterCategory: ActivityCategory? = nil
 
     @State private var showingFileImporter = false
+    @State private var showingStore = false
     @State private var previewPack: SparkPack?
     @State private var localImportError: String?
     @State private var importBannerMessage: String?
 
     private var displayedBuiltIns: [ClassroomActivity] {
-        let builtIns = notifier.allActivities.filter { !$0.isCustom }
+        let builtIns = notifier.starterActivitiesForSelectedGrades
         guard let filterCategory else { return builtIns }
         return builtIns.filter { $0.category == filterCategory }
     }
@@ -29,23 +31,37 @@ struct ActivityLibrarySheet: View {
     }
 
     private var shareableCustomPackURL: URL? {
-        guard !notifier.standaloneCustomActivities.isEmpty else { return nil }
+        let exportable = notifier.standaloneCustomActivities.filter { !$0.isPurchasedStoreActivity }
+        guard !exportable.isEmpty else { return nil }
         return notifier.exportPackFileURL(
             name: "My Classroom Sparks",
-            description: "Custom first-grade activities shared from ClassSpark.",
-            activities: notifier.standaloneCustomActivities
+            description: "Custom elementary activities shared from ClassSpark.",
+            activities: exportable
         )
     }
 
     var body: some View {
         NavigationStack {
             Form {
-                // Import & Share Spark Packs (AirDrop / Messages / Files / Clipboard)
+                // Spark Packs Store + Offline Import & Share
                 Section {
                     if let banner = importBannerMessage {
                         Label(banner, systemImage: "checkmark.circle.fill")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(.green)
+                    }
+
+                    Button {
+                        showingStore = true
+                    } label: {
+                        HStack {
+                            Label("Browse Spark Pack Store", systemImage: "bag.badge.plus")
+                                .foregroundStyle(.teal)
+                            Spacer()
+                            Text("\(store.unlockedStorePacks.count)/\(StorePackCatalog.allPacks.count)")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
 
                     Button {
@@ -73,43 +89,72 @@ struct ActivityLibrarySheet: View {
                         }
                     }
                 } header: {
-                    Text("Spark Packs (AirDrop, Text & Files)")
+                    Text("Spark Packs (Store, AirDrop & Files)")
                 } footer: {
-                    Text("You can also tap any .classspark file received via AirDrop or Messages to import it directly.")
+                    Text("Get themed packs from the Store, or tap any custom .classspark file received via AirDrop or Messages to import it.")
                 }
 
-                // Installed Spark Packs (Pack-level toggle, share, swipe-to-delete)
+                // Unlocked StoreKit Packs (Toggle on/off per pack; export intentionally locked for paid packs)
+                if !store.unlockedStorePacks.isEmpty {
+                    Section {
+                        ForEach(store.unlockedStorePacks) { pack in
+                            Toggle(isOn: Binding(
+                                get: { notifier.isPackEnabled(pack.packId) },
+                                set: { _ in notifier.togglePack(pack.packId) }
+                            )) {
+                                HStack(spacing: 10) {
+                                    Image(systemName: pack.iconName)
+                                        .foregroundStyle(pack.accentColor)
+                                        .frame(width: 22)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(pack.name)
+                                            .font(.subheadline.weight(.semibold))
+                                        Text("\(pack.activities.count) sparks · \(pack.isSeasonal ? "All Elementary" : pack.primaryAgeBand.shortName)")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                            .tint(pack.accentColor)
+                        }
+                    } header: {
+                        Text("Unlocked Store Packs (\(store.unlockedStorePacks.count))")
+                    } footer: {
+                        Text("Toggle any Store pack on or off anytime—great for seasonal or rainy-day themes.")
+                    }
+                }
+
+                // Imported Custom Spark Packs (Pack-level toggle, share, swipe-to-delete)
                 if !notifier.installedPacks.isEmpty {
                     Section {
                         ForEach(notifier.installedPacks) { pack in
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack(spacing: 10) {
-                                    Toggle(isOn: Binding(
-                                        get: { notifier.isPackEnabled(pack.packId) },
-                                        set: { _ in notifier.togglePack(pack.packId) }
-                                    )) {
-                                        VStack(alignment: .leading, spacing: 2) {
-                                            Text(pack.name)
-                                                .font(.subheadline.weight(.semibold))
-                                            Text("\(pack.activities.count) \(pack.activities.count == 1 ? "spark" : "sparks")")
-                                                .font(.caption)
-                                                .foregroundStyle(.secondary)
-                                        }
+                            HStack(spacing: 10) {
+                                Toggle(isOn: Binding(
+                                    get: { notifier.isPackEnabled(pack.packId) },
+                                    set: { _ in notifier.togglePack(pack.packId) }
+                                )) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(pack.name)
+                                            .font(.subheadline.weight(.semibold))
+                                        Text("\(pack.activities.count) \(pack.activities.count == 1 ? "spark" : "sparks")")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
                                     }
-                                    .tint(.teal)
+                                }
+                                .tint(.teal)
 
-                                    if let packURL = notifier.exportPackFileURL(name: pack.name, activities: pack.activities) {
-                                        ShareLink(item: packURL) {
-                                            Image(systemName: "square.and.arrow.up")
-                                                .font(.subheadline)
-                                                .foregroundStyle(.teal)
-                                                .padding(6)
-                                                .background(Color.teal.opacity(0.12))
-                                                .clipShape(Circle())
-                                        }
-                                        .buttonStyle(.plain)
-                                        .accessibilityLabel("Share \(pack.name)")
+                                let shareable = pack.activities.filter { !$0.isPurchasedStoreActivity }
+                                if let packURL = notifier.exportPackFileURL(name: pack.name, activities: shareable) {
+                                    ShareLink(item: packURL) {
+                                        Image(systemName: "square.and.arrow.up")
+                                            .font(.subheadline)
+                                            .foregroundStyle(.teal)
+                                            .padding(6)
+                                            .background(Color.teal.opacity(0.12))
+                                            .clipShape(Circle())
                                     }
+                                    .buttonStyle(.plain)
+                                    .accessibilityLabel("Share \(pack.name)")
                                 }
                             }
                             .padding(.vertical, 2)
@@ -120,9 +165,9 @@ struct ActivityLibrarySheet: View {
                             }
                         }
                     } header: {
-                        Text("Installed Spark Packs (\(notifier.installedPacks.count))")
+                        Text("Imported Custom Packs (\(notifier.installedPacks.count))")
                     } footer: {
-                        Text("Toggle a pack on or off anytime (great for seasonal or rainy-day packs), or swipe left to remove it.")
+                        Text("Toggle a pack on or off anytime, share with fellow teachers, or swipe left to remove it.")
                     }
                 }
 
@@ -176,10 +221,10 @@ struct ActivityLibrarySheet: View {
                     }
                 }
 
-                // Filter bar
+                // Filter bar for Starter Sparks
                 Section {
                     Picker("Filter", selection: $filterCategory) {
-                        Text("All Built-In (\(ActivityCatalog.builtIn.count))").tag(ActivityCategory?.none)
+                        Text("All (\(notifier.starterActivitiesForSelectedGrades.count))").tag(ActivityCategory?.none)
                         ForEach(ActivityCategory.allCases) { category in
                             Text(category.shortName).tag(ActivityCategory?.some(category))
                         }
@@ -187,8 +232,8 @@ struct ActivityLibrarySheet: View {
                     .pickerStyle(.segmented)
                 }
 
-                // Full Built-In Library (toggleable)
-                Section("Built-In First-Grade Sparks") {
+                // Built-In Starter Library for selected grade band(s)
+                Section("Starter Sparks · \(notifier.selectedAgeBandsLabel)") {
                     ForEach(displayedBuiltIns) { item in
                         activityRow(item)
                     }
@@ -207,6 +252,9 @@ struct ActivityLibrarySheet: View {
                 allowsMultipleSelection: false
             ) { result in
                 handleFileSelection(result)
+            }
+            .sheet(isPresented: $showingStore) {
+                SparkStoreSheet()
             }
             .sheet(item: $previewPack) { pack in
                 SparkPackImportSheet(pack: pack) { plan in

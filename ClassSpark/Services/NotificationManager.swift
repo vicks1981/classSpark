@@ -11,6 +11,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     @Published var authorizationChecked = false
     @Published var selectedTab: Timeframe = .today
     @Published var lastLoggedChangeToken = UUID()
+    @Published var selectedAgeBands: Set<AgeBand> = AgeBand.defaultSelection
     @Published var enabledCategories: Set<ActivityCategory> = Set(ActivityCategory.allCases)
     @Published var disabledActivityIDs: Set<String> = []
     @Published var disabledPackIDs: Set<String> = []
@@ -40,6 +41,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     let skipActionID = "SKIP_ACTION"
 
     private let loggedIDsKey = "ClassSpark.LoggedNotificationIDs.v1"
+    private let selectedAgeBandsKey = "ClassSpark.SelectedAgeBands.v1"
     private let enabledCategoriesKey = "ClassSpark.EnabledCategories.v1"
     private let disabledActivityIDsKey = "ClassSpark.DisabledActivityIDs.v1"
     private let disabledPackIDsKey = "ClassSpark.DisabledPackIDs.v1"
@@ -54,9 +56,35 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     private var needsInitialReschedule = false
     private var scheduleTask: Task<Void, Never>?
 
-    /// Full ordered catalog combining built-in and custom classroom activities.
+    /// Built-in starter sparks filtered for the teacher's selected Elementary grade band(s).
+    var starterActivitiesForSelectedGrades: [ClassroomActivity] {
+        ActivityCatalog.builtIn(for: selectedAgeBands)
+    }
+
+    /// StoreKit-purchased packs currently unlocked for this Apple Account.
+    var unlockedStorePacks: [StorePackDefinition] {
+        PackStoreManager.shared.unlockedStorePacks
+    }
+
+    /// Full ordered catalog combining selected grade-band starters, unlocked store packs, and custom activities.
     var allActivities: [ClassroomActivity] {
-        ActivityCatalog.allActivities(customActivities: customActivities)
+        ActivityCatalog.allActivities(
+            ageBands: selectedAgeBands,
+            unlockedStoreActivities: PackStoreManager.shared.unlockedStoreActivities,
+            customActivities: customActivities
+        )
+    }
+
+    /// Human-readable label for the selected grade band(s), e.g. "Grades 1–2" or "Pre-K / K · Grades 1–2".
+    var selectedAgeBandsLabel: String {
+        let ordered = AgeBand.allCases.filter { selectedAgeBands.contains($0) }
+        if ordered.count == AgeBand.allCases.count {
+            return "All Elementary (Pre-K–5)"
+        }
+        if ordered.count == 1, let single = ordered.first {
+            return single.displayName
+        }
+        return ordered.map(\.shortName).joined(separator: " · ")
     }
 
     /// Custom activities added individually (not belonging to an imported pack).
@@ -98,6 +126,13 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         super.init()
         loadPersistedSettings()
         currentSpark = activeActivities.randomElement() ?? ActivityCatalog.builtIn[0]
+        PackStoreManager.shared.onEntitlementsChanged = { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.objectWillChange.send()
+                self.scheduleRollingPrompts(forceReschedule: true)
+            }
+        }
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         registerCategories()
@@ -109,6 +144,13 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         if let data = defaults.data(forKey: customActivitiesKey),
            let decoded = try? JSONDecoder().decode([ClassroomActivity].self, from: data) {
             customActivities = decoded
+        }
+
+        if let savedBands = defaults.stringArray(forKey: selectedAgeBandsKey) {
+            let validBands = Set(savedBands.compactMap(AgeBand.init(rawValue:)))
+            selectedAgeBands = validBands.isEmpty ? AgeBand.defaultSelection : validBands
+        } else {
+            selectedAgeBands = AgeBand.defaultSelection
         }
 
         if let savedCategoryRaw = defaults.stringArray(forKey: enabledCategoriesKey) {
@@ -202,6 +244,27 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         activeWeekdays = valid
         UserDefaults.standard.set(Array(valid).sorted(), forKey: activeWeekdaysKey)
         scheduleRollingPrompts(forceReschedule: true)
+    }
+
+    func updateSelectedAgeBands(_ bands: Set<AgeBand>) {
+        guard !bands.isEmpty else { return }
+        selectedAgeBands = bands
+        UserDefaults.standard.set(bands.map(\.rawValue).sorted(), forKey: selectedAgeBandsKey)
+        if !currentSpark.matches(ageBands: bands) && !currentSpark.isPurchasedStoreActivity {
+            rollCurrentSpark()
+        }
+        scheduleRollingPrompts(forceReschedule: true)
+    }
+
+    func toggleAgeBand(_ band: AgeBand) {
+        var next = selectedAgeBands
+        if next.contains(band) {
+            guard next.count > 1 else { return }
+            next.remove(band)
+        } else {
+            next.insert(band)
+        }
+        updateSelectedAgeBands(next)
     }
 
     func isCategoryEnabled(_ category: ActivityCategory) -> Bool {
@@ -784,7 +847,12 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
                       let title, let catKey, let duration {
                 // Tapping the notification opens the app directly to that Spark Card so the teacher
                 // can read the instructions aloud and start the built-in countdown timer.
-                let matched = ActivityCatalog.activity(named: title, customActivities: self.customActivities)
+                let matched = ActivityCatalog.activity(
+                    named: title,
+                    ageBands: Set(AgeBand.allCases),
+                    unlockedStoreActivities: PackStoreManager.shared.unlockedStoreActivities,
+                    customActivities: self.customActivities
+                )
                     ?? ClassroomActivity(
                         title: title,
                         category: ActivityCategory(rawValue: catKey) ?? .teamwork,

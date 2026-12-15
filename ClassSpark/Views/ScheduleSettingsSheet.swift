@@ -2,18 +2,66 @@ import SwiftUI
 
 struct ScheduleSettingsSheet: View {
     @EnvironmentObject private var notifier: NotificationManager
+    @EnvironmentObject private var store: PackStoreManager
     @Environment(\.dismiss) private var dismiss
 
+    @State private var selectedAgeBands: Set<AgeBand> = AgeBand.defaultSelection
     @State private var startHour: Int = 8
     @State private var endHour: Int = 15
     @State private var dailyGoal: Int = 5
     @State private var selectedWeekdays: Set<Int> = Weekday.schoolDays
     @State private var showingLibrary = false
+    @State private var showingStore = false
     @State private var showDiagnostics = false
 
     var body: some View {
         NavigationStack {
             Form {
+                // Elementary Grade Levels (Multi-Select)
+                Section {
+                    ForEach(AgeBand.allCases) { band in
+                        let isOn = selectedAgeBands.contains(band)
+                        let isLastSelected = isOn && selectedAgeBands.count == 1
+                        Button {
+                            if isOn {
+                                if selectedAgeBands.count > 1 {
+                                    selectedAgeBands.remove(band)
+                                }
+                            } else {
+                                selectedAgeBands.insert(band)
+                            }
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: isOn ? "checkmark.square.fill" : "square")
+                                    .font(.title3)
+                                    .foregroundStyle(isOn ? band.color : .secondary)
+
+                                Image(systemName: band.iconName)
+                                    .foregroundStyle(band.color)
+                                    .frame(width: 22)
+
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(band.displayName)
+                                        .foregroundStyle(.primary)
+                                    Text(band.ageRangeLabel)
+                                        .font(.caption2)
+                                        .foregroundStyle(.secondary)
+                                }
+
+                                Spacer()
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isLastSelected)
+                        .opacity(isLastSelected ? 0.6 : 1.0)
+                    }
+                } header: {
+                    Text("Elementary Grade Levels")
+                } footer: {
+                    Text("Select one or more grade bands to tailor your starter sparks and store recommendations.")
+                }
+
                 // Active School Hours & Days
                 Section {
                     Picker("School Start", selection: $startHour) {
@@ -94,8 +142,20 @@ struct ScheduleSettingsSheet: View {
                     Text("Great for celebrating when your class hits its daily teamwork & brain-break target.")
                 }
 
-                // Activities Library & Custom Sparks
-                Section("Classroom Activities") {
+                // Activities Library & Spark Pack Store
+                Section("Spark Packs & Activities") {
+                    Button {
+                        showingStore = true
+                    } label: {
+                        HStack {
+                            Label("Spark Pack Store", systemImage: "bag.badge.plus")
+                            Spacer()
+                            Text("\(store.unlockedStorePacks.count)/\(StorePackCatalog.allPacks.count) unlocked")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
                     Button {
                         showingLibrary = true
                     } label: {
@@ -107,6 +167,15 @@ struct ScheduleSettingsSheet: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+
+                    Button("Restore Previous Purchases") {
+                        Task { await store.restorePurchases() }
+                    }
+
+                    #if DEBUG
+                    Toggle("Debug: Unlock All Store Packs", isOn: $store.debugUnlockAllPacks)
+                        .tint(.purple)
+                    #endif
                 }
 
                 // Notification & Watch Diagnostics
@@ -143,6 +212,7 @@ struct ScheduleSettingsSheet: View {
             .navigationTitle("Schedule & Settings")
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
+                selectedAgeBands = notifier.selectedAgeBands
                 startHour = notifier.startHour
                 endHour = notifier.endHour
                 dailyGoal = notifier.dailyGoalActivities
@@ -163,10 +233,14 @@ struct ScheduleSettingsSheet: View {
             .sheet(isPresented: $showingLibrary) {
                 ActivityLibrarySheet()
             }
+            .sheet(isPresented: $showingStore) {
+                SparkStoreSheet()
+            }
         }
     }
 
     private func applySettings() {
+        notifier.updateSelectedAgeBands(selectedAgeBands)
         notifier.updateActiveHours(start: startHour, end: endHour)
         notifier.updateDailyGoal(dailyGoal)
         notifier.updateActiveWeekdays(selectedWeekdays)

@@ -44,6 +44,7 @@ struct SparkPack: Codable, Equatable, Identifiable {
     var name: String
     var description: String?
     var version: Int
+    var ageBands: [AgeBand]?
     var activities: [SparkPackActivity]
 
     var id: String { packId }
@@ -53,6 +54,7 @@ struct SparkPack: Codable, Equatable, Identifiable {
         name: String,
         description: String? = nil,
         version: Int = 1,
+        ageBands: [AgeBand]? = nil,
         activities: [SparkPackActivity]
     ) {
         let cleanedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -65,11 +67,12 @@ struct SparkPack: Codable, Equatable, Identifiable {
         self.name = fallbackName
         self.description = description?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.version = max(1, version)
+        self.ageBands = ageBands
         self.activities = activities
     }
 
     enum CodingKeys: String, CodingKey {
-        case packId, name, description, version, activities
+        case packId, name, description, version, ageBands, activities
     }
 
     init(from decoder: Decoder) throws {
@@ -78,12 +81,14 @@ struct SparkPack: Codable, Equatable, Identifiable {
         let rawPackId = try container.decodeIfPresent(String.self, forKey: .packId)
         let rawDesc = try container.decodeIfPresent(String.self, forKey: .description)
         let rawVersion = try container.decodeIfPresent(Int.self, forKey: .version) ?? 1
+        let rawAgeBands = try container.decodeIfPresent([AgeBand].self, forKey: .ageBands)
         let rawActivities = try container.decode([SparkPackActivity].self, forKey: .activities)
         self.init(
             packId: rawPackId,
             name: rawName,
             description: rawDesc,
             version: rawVersion,
+            ageBands: rawAgeBands,
             activities: rawActivities
         )
     }
@@ -178,12 +183,14 @@ enum SparkPackCodec {
         )
     }
 
+    /// Exports only non-purchased (user-created or custom) activities so StoreKit-purchased packs remain protected.
     static func makeExportPack(
         name: String,
         description: String? = nil,
         activities: [ClassroomActivity]
     ) -> SparkPack {
-        let items = activities.map {
+        let exportable = activities.filter { !$0.isPurchasedStoreActivity }
+        let items = exportable.map {
             SparkPackActivity(
                 title: $0.title,
                 category: $0.category,

@@ -7,6 +7,7 @@ struct DashboardView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @EnvironmentObject private var notifier: NotificationManager
+    @EnvironmentObject private var store: PackStoreManager
     @Query(sort: \ActivityLog.timestamp, order: .reverse) private var allLogs: [ActivityLog]
 
     @State private var chartMode: ChartDisplayMode = .byCategory
@@ -15,6 +16,7 @@ struct DashboardView: View {
     @State private var quickLogCategory: ActivityCategory? = nil
     @State private var showingSettingsSheet = false
     @State private var showingLibrarySheet = false
+    @State private var showingStoreSheet = false
 
     private let summaryColumns = [
         GridItem(.flexible(), spacing: 10),
@@ -332,6 +334,19 @@ struct DashboardView: View {
                     }
 
                     Button {
+                        showingStoreSheet = true
+                    } label: {
+                        HStack {
+                            Label("Spark Pack Store", systemImage: "bag.badge.plus")
+                                .foregroundStyle(.teal)
+                            Spacer()
+                            Text("\(store.unlockedStorePacks.count)/\(StorePackCatalog.allPacks.count) unlocked")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
+                    Button {
                         showingLibrarySheet = true
                     } label: {
                         HStack {
@@ -343,7 +358,7 @@ struct DashboardView: View {
                         }
                     }
                 } header: {
-                    Text("Prompt Categories (\(notifier.enabledCategories.count)/\(ActivityCategory.allCases.count))")
+                    Text("Prompt Categories · \(notifier.selectedAgeBandsLabel)")
                 } footer: {
                     Text("Choose which categories appear in hourly school-day notifications (at least one required).")
                 }
@@ -470,12 +485,21 @@ struct DashboardView: View {
             .navigationTitle("ClassSpark")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        showingLibrarySheet = true
-                    } label: {
-                        Image(systemName: "books.vertical")
+                    HStack(spacing: 14) {
+                        Button {
+                            showingLibrarySheet = true
+                        } label: {
+                            Image(systemName: "books.vertical")
+                        }
+                        .accessibilityLabel("Activity Library")
+
+                        Button {
+                            showingStoreSheet = true
+                        } label: {
+                            Image(systemName: "bag")
+                        }
+                        .accessibilityLabel("Spark Pack Store")
                     }
-                    .accessibilityLabel("Activity Library")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -508,6 +532,9 @@ struct DashboardView: View {
             }
             .sheet(isPresented: $showingLibrarySheet) {
                 ActivityLibrarySheet()
+            }
+            .sheet(isPresented: $showingStoreSheet) {
+                SparkStoreSheet()
             }
         }
     }

@@ -9,8 +9,9 @@ struct ClassSparkApp: App {
 
     init() {
         guard !Self.isRunningUnitTests else { return }
-        // Register UNUserNotificationCenter delegate immediately on cold/background launches.
+        // Register UNUserNotificationCenter delegate and StoreKit 2 listener immediately on launch.
         _ = NotificationManager.shared
+        _ = PackStoreManager.shared
     }
 
     var body: some Scene {
@@ -27,6 +28,7 @@ struct ClassSparkApp: App {
 
 private struct RootAppView: View {
     @StateObject private var notifier = NotificationManager.shared
+    @StateObject private var store = PackStoreManager.shared
 
     var body: some View {
         Group {
@@ -37,6 +39,7 @@ private struct RootAppView: View {
             }
         }
         .environmentObject(notifier)
+        .environmentObject(store)
         .onOpenURL { url in
             notifier.handleIncomingURL(url)
         }

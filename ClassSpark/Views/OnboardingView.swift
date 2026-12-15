@@ -3,14 +3,17 @@ import SwiftUI
 struct OnboardingView: View {
     @ObservedObject var notifier: NotificationManager
     @State private var currentPage = 0
+    @State private var selectedAgeBands: Set<AgeBand> = AgeBand.defaultSelection
     @State private var startHour = 8
     @State private var endHour = 15
     @State private var selectedWeekdays: Set<Int> = Weekday.schoolDays
 
+    private let lastPageIndex = 3
+
     var body: some View {
         VStack(spacing: 0) {
             TabView(selection: $currentPage) {
-                // Page 1: Value proposition for 1st-grade classroom
+                // Page 1: Value proposition for Elementary classrooms
                 VStack(spacing: 24) {
                     Spacer()
                     Image(systemName: "sparkles")
@@ -21,10 +24,10 @@ struct OnboardingView: View {
                         .clipShape(Circle())
 
                     VStack(spacing: 10) {
-                        Text("Fun Sparks for First Grade")
+                        Text("Fun Sparks for Your Classroom")
                             .font(.title.bold())
                             .multilineTextAlignment(.center)
-                        Text("Bring quick 2–5 minute teamwork, movement, and creative prompts into your school day—with zero prep.")
+                        Text("Bring quick 2–5 minute teamwork, movement, and creative prompts into your elementary school day—with zero prep.")
                             .font(.body)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -46,7 +49,76 @@ struct OnboardingView: View {
                 }
                 .tag(0)
 
-                // Page 2: School hours & weekdays
+                // Page 2: Choose Elementary Grade Band(s)
+                VStack(spacing: 18) {
+                    Spacer()
+                    Text("Who Are You Teaching?")
+                        .font(.title2.bold())
+                    Text("Pick one or more Elementary grade levels—specials teachers can select all that apply! You can change this anytime.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+
+                    VStack(spacing: 10) {
+                        ForEach(AgeBand.allCases) { band in
+                            let isSelected = selectedAgeBands.contains(band)
+                            Button {
+                                if isSelected {
+                                    if selectedAgeBands.count > 1 {
+                                        selectedAgeBands.remove(band)
+                                    }
+                                } else {
+                                    selectedAgeBands.insert(band)
+                                }
+                            } label: {
+                                HStack(spacing: 12) {
+                                    Image(systemName: band.iconName)
+                                        .font(.title3)
+                                        .foregroundStyle(band.color)
+                                        .frame(width: 38, height: 38)
+                                        .background(band.color.opacity(0.14))
+                                        .clipShape(RoundedRectangle(cornerRadius: 10))
+
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        HStack(spacing: 6) {
+                                            Text(band.displayName)
+                                                .font(.subheadline.bold())
+                                                .foregroundStyle(.primary)
+                                            Text(band.ageRangeLabel)
+                                                .font(.caption2.weight(.semibold))
+                                                .foregroundStyle(.secondary)
+                                        }
+                                        Text(band.subtitle)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                            .multilineTextAlignment(.leading)
+                                    }
+
+                                    Spacer()
+
+                                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                        .font(.title3)
+                                        .foregroundStyle(isSelected ? band.color : .secondary)
+                                }
+                                .padding(12)
+                                .background(Color(.secondarySystemGroupedBackground))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .strokeBorder(isSelected ? band.color.opacity(0.6) : Color.clear, lineWidth: 1.5)
+                                )
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(.horizontal, 24)
+
+                    Spacer()
+                }
+                .tag(1)
+
+                // Page 3: School hours & weekdays
                 VStack(spacing: 20) {
                     Spacer()
                     Text("Set Your School Day")
@@ -122,9 +194,9 @@ struct OnboardingView: View {
 
                     Spacer()
                 }
-                .tag(1)
+                .tag(2)
 
-                // Page 3: Notification permission
+                // Page 4: Notification permission
                 VStack(spacing: 24) {
                     Spacer()
                     Image(systemName: "bell.badge.fill")
@@ -146,23 +218,24 @@ struct OnboardingView: View {
 
                     Spacer()
                 }
-                .tag(2)
+                .tag(3)
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
 
             Button {
-                if currentPage < 2 {
+                if currentPage < lastPageIndex {
                     withAnimation {
                         currentPage += 1
                     }
                 } else {
+                    notifier.updateSelectedAgeBands(selectedAgeBands)
                     notifier.updateActiveHours(start: startHour, end: endHour)
                     notifier.updateActiveWeekdays(selectedWeekdays)
                     notifier.completeOnboarding()
                 }
             } label: {
-                Text(currentPage < 2 ? "Continue" : "Enable Notifications & Start")
+                Text(currentPage < lastPageIndex ? "Continue" : "Enable Notifications & Start")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 14)
@@ -174,6 +247,7 @@ struct OnboardingView: View {
         }
         .background(Color(.systemGroupedBackground))
         .onAppear {
+            selectedAgeBands = notifier.selectedAgeBands
             startHour = notifier.startHour
             endHour = notifier.endHour
             selectedWeekdays = notifier.activeWeekdays

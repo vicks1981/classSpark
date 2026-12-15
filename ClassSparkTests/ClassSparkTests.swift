@@ -244,4 +244,69 @@ final class ClassSparkTests: XCTestCase {
             "Sight-Words-Phonics-Fun.classspark"
         )
     }
+
+    // MARK: - Elementary Multi-Grade & StoreKit Entitlement Tests
+
+    func testElementaryStarterCatalogsAreBalancedAcrossAllThreeGradeBands() {
+        XCTAssertEqual(ActivityCatalog.earlyChildhoodBuiltIn.count, 24)
+        XCTAssertEqual(ActivityCatalog.builtIn.count, 30)
+        XCTAssertEqual(ActivityCatalog.upperElementaryBuiltIn.count, 24)
+        XCTAssertEqual(ActivityCatalog.allBuiltIn.count, 78)
+
+        for band in AgeBand.allCases {
+            let bandSparks = ActivityCatalog.builtIn(for: [band])
+            XCTAssertGreaterThanOrEqual(bandSparks.count, 24)
+            for category in ActivityCategory.allCases {
+                let count = bandSparks.filter { $0.category == category }.count
+                XCTAssertGreaterThanOrEqual(count, 8, "Expected >=8 sparks for \(band) / \(category)")
+            }
+        }
+
+        // Multi-select combines selected bands cleanly
+        let combined = ActivityCatalog.builtIn(for: [.earlyChildhood, .upperElementary])
+        XCTAssertEqual(combined.count, 48)
+    }
+
+    func testStoreCatalogBundlesUnlockOnlyTheirGradeBandPacks() {
+        let g12Bundle = StorePackCatalog.bundle(for: .earlyElementary)!
+        let unlocked = PackEntitlementResolver.unlockedPacks(purchasedProductIDs: [g12Bundle.productID])
+        XCTAssertEqual(unlocked.count, 4)
+        XCTAssertTrue(unlocked.allSatisfy { $0.primaryAgeBand == .earlyElementary })
+        XCTAssertTrue(PackEntitlementResolver.isBundleUnlocked(bundle: g12Bundle, purchasedProductIDs: [g12Bundle.productID]))
+
+        let preKBundle = StorePackCatalog.bundle(for: .earlyChildhood)!
+        XCTAssertFalse(PackEntitlementResolver.isBundleUnlocked(bundle: preKBundle, purchasedProductIDs: [g12Bundle.productID]))
+    }
+
+    func testOwningAllIndividualPacksMarksGradeBundleUnlocked() {
+        let preKBundle = StorePackCatalog.bundle(for: .earlyChildhood)!
+        let individualIDs = Set(preKBundle.includedPackProductIDs)
+        XCTAssertTrue(PackEntitlementResolver.isBundleUnlocked(bundle: preKBundle, purchasedProductIDs: individualIDs))
+
+        let seasonalPack = StorePackCatalog.allPacks.first { $0.productID == StorePackCatalog.packSeasonalWinter }!
+        XCTAssertTrue(seasonalPack.matches(ageBands: [.earlyChildhood]))
+        XCTAssertTrue(seasonalPack.matches(ageBands: [.earlyElementary]))
+        XCTAssertTrue(seasonalPack.matches(ageBands: [.upperElementary]))
+    }
+
+    func testExportPackExcludesPurchasedStoreActivities() {
+        let paidActivity = StorePackCatalog.allPacks[0].activities[0]
+        XCTAssertTrue(paidActivity.isPurchasedStoreActivity)
+
+        let userCustom = ClassroomActivity(
+            title: "My Custom Relay",
+            category: .movement,
+            durationMinutes: 3,
+            instructions: "Run around desks safely!",
+            isCustom: true
+        )
+        XCTAssertFalse(userCustom.isPurchasedStoreActivity)
+
+        let exportPack = SparkPackCodec.makeExportPack(
+            name: "Mixed Export",
+            activities: [paidActivity, userCustom]
+        )
+        XCTAssertEqual(exportPack.activities.count, 1)
+        XCTAssertEqual(exportPack.activities.first?.title, "My Custom Relay")
+    }
 }
