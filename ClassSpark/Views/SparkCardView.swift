@@ -8,11 +8,14 @@ struct SparkCardView: View {
     let onComplete: (ClassroomActivity) -> Void
     let onRollAgain: (ActivityCategory?) -> Void
 
+    @Environment(\.scenePhase) private var scenePhase
+
     @State private var remainingSeconds: Int = 180
+    @State private var timerEndDate: Date?
     @State private var timerRunning = false
     @State private var timerCompleted = false
 
-    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    private let timer = Timer.publish(every: 0.5, on: .main, in: .common).autoconnect()
 
     private var formattedCountdown: String {
         let mins = remainingSeconds / 60
@@ -20,10 +23,48 @@ struct SparkCardView: View {
         return String(format: "%d:%02d", mins, secs)
     }
 
+    private func setIdleTimerDisabled(_ disabled: Bool) {
+        UIApplication.shared.isIdleTimerDisabled = disabled
+    }
+
     private func resetTimer(for item: ClassroomActivity) {
         timerRunning = false
         timerCompleted = false
+        timerEndDate = nil
         remainingSeconds = max(60, item.durationMinutes * 60)
+        setIdleTimerDisabled(false)
+    }
+
+    private func startTimer() {
+        if timerCompleted || remainingSeconds <= 0 {
+            remainingSeconds = max(60, activity.durationMinutes * 60)
+            timerCompleted = false
+        }
+        timerEndDate = Date().addingTimeInterval(TimeInterval(remainingSeconds))
+        timerRunning = true
+        setIdleTimerDisabled(true)
+    }
+
+    private func pauseTimer() {
+        syncRemainingFromWallClock()
+        timerEndDate = nil
+        timerRunning = false
+        setIdleTimerDisabled(false)
+    }
+
+    private func syncRemainingFromWallClock() {
+        guard timerRunning, let endDate = timerEndDate else { return }
+        let secondsLeft = Int(ceil(endDate.timeIntervalSinceNow))
+        if secondsLeft > 0 {
+            remainingSeconds = secondsLeft
+        } else {
+            remainingSeconds = 0
+            timerEndDate = nil
+            timerRunning = false
+            timerCompleted = true
+            setIdleTimerDisabled(false)
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        }
     }
 
     var body: some View {
@@ -59,6 +100,17 @@ struct SparkCardView: View {
                     .clipShape(Capsule())
             }
 
+            // Optional Spark Pack source badge (so teachers see their purchased/imported packs in action)
+            if let packName = activity.packName, !packName.isEmpty {
+                Label(packName, systemImage: activity.isPurchasedStoreActivity ? "sparkles.rectangle.stack.fill" : "shippingbox.fill")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color(.tertiarySystemFill).opacity(0.8))
+                    .clipShape(Capsule())
+            }
+
             // Title & Read-Aloud Prompt
             VStack(alignment: .leading, spacing: 6) {
                 Text(activity.title)
@@ -71,14 +123,13 @@ struct SparkCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            // Built-in Classroom Countdown Timer
+            // Built-in Wall-Clock Classroom Countdown Timer
             HStack(spacing: 10) {
                 Button {
-                    if timerCompleted {
-                        resetTimer(for: activity)
-                        timerRunning = true
+                    if timerRunning {
+                        pauseTimer()
                     } else {
-                        timerRunning.toggle()
+                        startTimer()
                     }
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 } label: {
@@ -97,7 +148,7 @@ struct SparkCardView: View {
                 }
                 .buttonStyle(.plain)
 
-                if timerRunning || remainingSeconds != activity.durationMinutes * 60 {
+                if timerRunning || timerCompleted || remainingSeconds != max(60, activity.durationMinutes * 60) {
                     Button {
                         resetTimer(for: activity)
                     } label: {
@@ -130,7 +181,7 @@ struct SparkCardView: View {
                 .tint(activity.category.color)
 
                 Button {
-                    timerRunning = false
+                    resetTimer(for: activity)
                     onComplete(activity)
                 } label: {
                     Label("Done!", systemImage: "checkmark.circle.fill")
@@ -150,21 +201,28 @@ struct SparkCardView: View {
         )
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .onAppear {
-            resetTimer(for: activity)
+            if !timerRunning && timerEndDate == nil {
+                resetTimer(for: activity)
+            } else {
+                syncRemainingFromWallClock()
+            }
+        }
+        .onDisappear {
+            setIdleTimerDisabled(false)
         }
         .onChange(of: activity.id) { _, _ in
             resetTimer(for: activity)
         }
-        .onReceive(timer) { _ in
-            guard timerRunning else { return }
-            if remainingSeconds > 1 {
-                remainingSeconds -= 1
-            } else {
-                remainingSeconds = 0
-                timerRunning = false
-                timerCompleted = true
-                UINotificationFeedbackGenerator().notificationOccurred(.success)
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                syncRemainingFromWallClock()
+                if timerRunning {
+                    setIdleTimerDisabled(true)
+                }
             }
+        }
+        .onReceive(timer) { _ in
+            syncRemainingFromWallClock()
         }
     }
 

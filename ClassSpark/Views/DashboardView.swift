@@ -17,6 +17,8 @@ struct DashboardView: View {
     @State private var showingSettingsSheet = false
     @State private var showingLibrarySheet = false
     @State private var showingStoreSheet = false
+    @State private var lastLoggedUndoEntry: (logID: UUID, activity: ClassroomActivity, restoreToCard: Bool)?
+    @State private var undoDismissTask: Task<Void, Never>?
 
     private let summaryColumns = [
         GridItem(.flexible(), spacing: 10),
@@ -81,6 +83,39 @@ struct DashboardView: View {
             withAnimation(.spring(duration: 0.3)) {
                 notifier.rollCurrentSpark(preferredCategory: filterCategory)
             }
+        }
+
+        // Show 4.5-second Undo toast so accidental Done! taps in class are effortless to reverse
+        undoDismissTask?.cancel()
+        withAnimation(.spring(duration: 0.28)) {
+            lastLoggedUndoEntry = (logID: log.id, activity: activity, restoreToCard: rollNext)
+        }
+        undoDismissTask = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 4_500_000_000)
+            guard !Task.isCancelled else { return }
+            withAnimation(.easeOut(duration: 0.25)) {
+                lastLoggedUndoEntry = nil
+            }
+        }
+    }
+
+    private func undoLastLoggedSpark() {
+        guard let entry = lastLoggedUndoEntry else { return }
+        undoDismissTask?.cancel()
+        if let target = allLogs.first(where: { $0.id == entry.logID }) {
+            modelContext.delete(target)
+            try? modelContext.save()
+            notifier.lastLoggedChangeToken = UUID()
+            notifier.updateAfternoonSummaryNotification()
+        }
+        if entry.restoreToCard {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                notifier.currentSpark = entry.activity
+            }
+        }
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        withAnimation(.easeOut(duration: 0.2)) {
+            lastLoggedUndoEntry = nil
         }
     }
 
@@ -160,18 +195,58 @@ struct DashboardView: View {
 
                 // Live Teacher Prompt Card (Read-Aloud Instructions + Timer + Roll Again + Done)
                 Section("Ready to Call Out") {
-                    SparkCardView(
-                        activity: notifier.currentSpark,
-                        filterCategory: $filterCategory,
-                        onComplete: { activity in
-                            logActivity(activity, rollNext: true)
-                        },
-                        onRollAgain: { preferred in
-                            withAnimation(.easeInOut(duration: 0.2)) {
-                                notifier.rollCurrentSpark(preferredCategory: preferred)
+                    VStack(spacing: 10) {
+                        SparkCardView(
+                            activity: notifier.currentSpark,
+                            filterCategory: $filterCategory,
+                            onComplete: { activity in
+                                logActivity(activity, rollNext: true)
+                            },
+                            onRollAgain: { preferred in
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    notifier.rollCurrentSpark(preferredCategory: preferred)
+                                }
                             }
+                        )
+
+                        // Compact Next Scheduled / Paused status pill right under the main card
+                        if notifier.pauseRestOfToday {
+                            HStack(spacing: 8) {
+                                Label("Paused for Rest of Today", systemImage: "moon.zzz.fill")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(.orange)
+                                Spacer()
+                                Button("Resume") {
+                                    notifier.setPauseRestOfToday(false)
+                                }
+                                .font(.caption.bold())
+                                .buttonStyle(.bordered)
+                                .tint(.orange)
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 8)
+                            .background(Color.orange.opacity(0.1))
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                        } else if let next = notifier.nextScheduledPrompt {
+                            HStack(spacing: 8) {
+                                Image(systemName: "clock.badge.checkmark")
+                                    .font(.caption)
+                                    .foregroundStyle(.teal)
+                                Text("Next alert: \(next.activityTitle)")
+                                    .font(.caption.weight(.semibold))
+                                    .lineLimit(1)
+                                Spacer()
+                                Text(next.fireDate.formatted(date: .omitted, time: .shortened))
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.secondary)
+                                    .monospacedDigit()
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 9)
+                            .background(Color(.secondarySystemGroupedBackground))
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
                         }
-                    )
+                    }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 }
@@ -535,6 +610,35 @@ struct DashboardView: View {
             }
             .sheet(isPresented: $showingStoreSheet) {
                 SparkStoreSheet()
+            }
+            .overlay(alignment: .bottom) {
+                if let entry = lastLoggedUndoEntry {
+                    HStack(spacing: 10) {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(.green)
+                        Text("Logged \"\(entry.activity.title)\"")
+                            .font(.subheadline.weight(.semibold))
+                            .lineLimit(1)
+                        Spacer(minLength: 8)
+                        Button("Undo") {
+                            undoLastLoggedSpark()
+                        }
+                        .font(.subheadline.bold())
+                        .foregroundStyle(.teal)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    .background(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14)
+                            .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 12)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
         }
     }

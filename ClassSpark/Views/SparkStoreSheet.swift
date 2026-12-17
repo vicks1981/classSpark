@@ -308,13 +308,14 @@ struct SparkStoreSheet: View {
             DisclosureGroup(isUnlocked ? "View All \(pack.activities.count) Sparks" : "Preview 3 Sparks") {
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach(shownSparks) { sample in
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: 6) {
                             HStack {
                                 Image(systemName: sample.category.iconName)
                                     .font(.caption2)
                                     .foregroundStyle(sample.category.color)
                                 Text(sample.title)
                                     .font(.caption.bold())
+                                    .foregroundStyle(.primary)
                                 Spacer()
                                 Text(sample.durationLabel)
                                     .font(.caption2)
@@ -323,6 +324,26 @@ struct SparkStoreSheet: View {
                             Text(sample.instructions)
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
+
+                            if isUnlocked {
+                                HStack {
+                                    Spacer()
+                                    Button {
+                                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                                        notifier.currentSpark = sample
+                                        dismiss()
+                                    } label: {
+                                        Label("Call Out Now", systemImage: "sparkles")
+                                            .font(.caption2.bold())
+                                            .padding(.horizontal, 9)
+                                            .padding(.vertical, 4)
+                                            .background(pack.accentColor.opacity(0.16))
+                                            .foregroundStyle(pack.accentColor)
+                                            .clipShape(Capsule())
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
                         }
                         .padding(8)
                         .background(Color(.tertiarySystemFill).opacity(0.6))

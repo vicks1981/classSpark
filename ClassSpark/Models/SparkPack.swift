@@ -1,8 +1,32 @@
 import Foundation
+import CoreTransferable
 import UniformTypeIdentifiers
 
 extension UTType {
     static let classSparkPack = UTType(exportedAs: "com.classspark.pack", conformingTo: .json)
+}
+
+/// Lazy `Transferable` wrapper for `ShareLink` so `.classspark` files are only encoded/written
+/// when the teacher actually taps Share—never during SwiftUI view redraws or typing.
+struct SparkPackTransferFile: Transferable {
+    let packName: String
+    let description: String?
+    let activities: [ClassroomActivity]
+
+    static var transferRepresentation: some TransferRepresentation {
+        FileRepresentation(exportedContentType: .classSparkPack) { item in
+            let pack = SparkPackCodec.makeExportPack(
+                name: item.packName,
+                description: item.description,
+                activities: item.activities
+            )
+            let data = try SparkPackCodec.encode(pack)
+            let filename = SparkPackCodec.safeFilename(for: item.packName)
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent(filename)
+            try data.write(to: url, options: .atomic)
+            return SentTransferredFile(url)
+        }
+    }
 }
 
 struct SparkPackActivity: Codable, Equatable, Identifiable, Hashable {

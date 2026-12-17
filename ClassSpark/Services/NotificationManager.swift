@@ -220,6 +220,7 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
             forKey: pausedDateKey
         )
         scheduleRollingPrompts(forceReschedule: true)
+        updateAfternoonSummaryNotification()
     }
 
     func updateActiveHours(start newStart: Int, end newEnd: Int) {
@@ -290,6 +291,17 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         return packActive &&
             enabledCategories.contains(activity.category) &&
             !disabledActivityIDs.contains(activity.id)
+    }
+
+    /// Explains why an activity is currently inactive due to a paused parent pack or category.
+    func inactiveParentReason(for activity: ClassroomActivity) -> String? {
+        if let packId = activity.packId, disabledPackIDs.contains(packId) {
+            return "Pack paused"
+        }
+        if !enabledCategories.contains(activity.category) {
+            return "\(activity.category.shortName) paused"
+        }
+        return nil
     }
 
     func isPackEnabled(_ packId: String) -> Bool {
@@ -412,8 +424,17 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
     }
 
     func toggleActivity(_ activity: ClassroomActivity) {
-        if disabledActivityIDs.contains(activity.id) {
+        if !isActivityEnabled(activity) {
+            // Re-enable the activity and any paused parent pack/category so tapping an unchecked spark always turns it ON.
             disabledActivityIDs.remove(activity.id)
+            if let packId = activity.packId, disabledPackIDs.contains(packId) {
+                disabledPackIDs.remove(packId)
+                UserDefaults.standard.set(Array(disabledPackIDs), forKey: disabledPackIDsKey)
+            }
+            if !enabledCategories.contains(activity.category) {
+                enabledCategories.insert(activity.category)
+                UserDefaults.standard.set(enabledCategories.map(\.rawValue), forKey: enabledCategoriesKey)
+            }
         } else {
             guard activeActivities.count > 1 else { return }
             disabledActivityIDs.insert(activity.id)
@@ -699,11 +720,21 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
 
         let summaryText = summaryParts.isEmpty
             ? "No sparks logged yet today. Tap to browse activities or check your class streak!"
-            : "Today (\(todaysLogs.count) sparks): \(summaryParts.joined(separator: ", ")). Great job, Room 1!"
+            : "Today (\(todaysLogs.count) sparks): \(summaryParts.joined(separator: ", ")). Great job today, class!"
 
         let year = calendar.component(.year, from: now)
         let month = calendar.component(.month, from: now)
         let day = calendar.component(.day, from: now)
+        let todaySummaryID = "summary-\(year)-\(month)-\(day)"
+
+        syncWidgetSnapshot()
+
+        // Respect "No School / Pause Rest of Today" so afternoon wrap-ups don't fire on paused days.
+        refreshPauseStateForCurrentDay()
+        if pauseRestOfToday {
+            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [todaySummaryID])
+            return
+        }
 
         var components = DateComponents()
         components.year = year
@@ -712,7 +743,6 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         components.hour = endHour
         components.minute = 25
 
-        syncWidgetSnapshot()
         guard let fireDate = calendar.date(from: components), fireDate > now else { return }
 
         let content = UNMutableNotificationContent()
@@ -722,7 +752,6 @@ final class NotificationManager: NSObject, ObservableObject, UNUserNotificationC
         content.categoryIdentifier = summaryCategoryID
 
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-        let todaySummaryID = "summary-\(year)-\(month)-\(day)"
         let request = UNNotificationRequest(identifier: todaySummaryID, content: content, trigger: trigger)
 
         try? await UNUserNotificationCenter.current().add(request)

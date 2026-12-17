@@ -204,7 +204,10 @@ struct ScheduleSettingsSheet: View {
                 }
 
                 Section("About ClassSpark") {
-                    Label("100% On-Device — No Accounts, No Ads, No Tracking", systemImage: "hand.raised.fill")
+                    Link(destination: URL(string: "https://github.com/vicks1981/classSpark/blob/main/docs/privacy-policy.md")!) {
+                        Label("Privacy Policy (100% On-Device)", systemImage: "hand.raised.fill")
+                    }
+                    Label("No Accounts, No Ads, No Student Data Collected", systemImage: "lock.shield")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
